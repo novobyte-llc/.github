@@ -1,38 +1,34 @@
-<!-- Author: Write in plain language for a teammate who is new to this work. Keep small changes brief. -->
+<!-- Write for a teammate who will release this change without the original conversation. Replace all prompts. Keep small changes brief. -->
 
 ## Problem and Asana task
 
 [Asana task title](TASK_URL)
 
-<!-- Who is affected? What happens today, and what should happen?
-After opening the PR, add its URL to the Asana task. -->
+<!-- Who is affected, what happens today and what should happen? Link companion PRs and link this PR back from Asana. Keep private details out of public PRs. -->
 
 ## What changed and why
 
-- `file or group of related files` — explain what changed here and why it solves the problem.
+- `File or component` — explain the change, the reason for it and the observable result.
 
-## Impact and rollout
+<!-- Cover relevant changes to user workflows, APIs, data or schema, startup, workers, dependencies and cost. -->
 
-<!-- Describe only what applies.
-Business flow: What do buyers, sellers, or staff do differently?
-Code: Which apps, APIs, jobs, or other repositories need to adapt?
-Database: Which tables, columns, indexes, or existing records change?
-Startup and deployment: What must be configured, migrated, started, or restarted?
-Give the exact command or configuration file and the order of steps when it matters.
-Cost: If spending changes, explain what drives it. -->
+## Rollout
+
+<!-- Complete every stage. Write “None” and a short reason when no action is needed. Separate planned work from completed work. Give the owner, environment, exact commands or UI steps and expected result for each manual action. Use configuration key names only. -->
+
+1. **Before merge** — prerequisites, approvals, companion PR order and anything that must be ready before merging triggers a release.
+2. **After merge and during deployment** — what runs automatically, what someone must run, and in what order. Include migrations, configuration, service or worker restarts and feature flags where relevant.
+3. **After deployment** — follow-up work, a smoke check with the expected result, and what to monitor. Specify any backfill, cleanup or later activation.
+4. **Rollback or recovery** — when to stop, how to restore service and how to verify recovery. Flag irreversible data changes and give a safe recovery plan.
 
 ## Verification
 
-- Scenario or command tested:
-- Expected and actual result:
-- Anything still unverified:
+- Relevant test commands or manual scenarios and their results
+- Remaining gaps, risks or decisions, who owns them and which step must wait
 
 ## Before merge — reviewer checklist
 
-<!-- Reviewer: Use plain language. When requesting a change, say what needs to change and why. -->
-
-- [ ] The change solves the problem described in the linked Asana task.
-- [ ] I understand why the main files changed, and the implementation is as simple as the task allows.
-- [ ] The verification covers the affected behavior and shows the expected result.
-- [ ] Any required startup or rollout steps are clear enough to follow.
-- [ ] All blocking review comments have been resolved.
+- [ ] The change meets the linked task’s acceptance criteria. The description explains what changed and why.
+- [ ] The approach is as simple as the task allows. Focused unit and regression coverage and test results are clear.
+- [ ] I can follow the rollout in order, distinguish automatic and manual actions, verify success and recover safely.
+- [ ] All blocking review comments and pre-merge prerequisites are resolved.
